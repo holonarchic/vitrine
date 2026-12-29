@@ -29,11 +29,12 @@ If the honest answer is "not ready", the plan is the list of fixes and no action
 
 ## 4. Choose channels
 
-1. Run `vitrine channels`, then `vitrine channels ID` for each candidate, and follow its rules.
-2. Choose the few where the primary audience already is. Two good ones beat six.
-3. For a place without its own file, use `uses: venue`. Outside software this is often most of the plan.
-4. Check that each venue is active and open: next date, whether calls have closed, how to propose.
-5. Record the serious candidates you turned down, and why, under `rejected`.
+1. List where people already get this kind of project: package registries, app stores, mod sites, directories. Include places Vitrine has no channel for.
+2. Run `vitrine channels`, then `vitrine channels ID` for each candidate, and follow its rules.
+3. Choose the few where the primary audience already is. Two good ones beat six.
+4. For a place without its own file, use `uses: venue`. Outside software this is often most of the plan.
+5. Check that each venue is active and open: next date, whether calls have closed, how to propose.
+6. Record the serious candidates you turned down, and why, under `rejected`. Judge each site by its own rules. If the only problem is something the person can fix, such as an unreleased package, keep the channel and add the problem to `readiness`.
 
 ## 5. Write the manifest
 
@@ -43,4 +44,4 @@ Write `PATH/.vitrine/manifest.yml`. The schema is `vitrine/manifest.schema.json`
 - No tokens or passwords, and nothing the person would not want public if the repo is public.
 - Leave `actions` empty unless asked for posts too. The `distribute` skill writes them.
 
-Run `vitrine --project PATH check` until it passes. Then tell the person the primary audience, the channels in order, and what to fix first. Ask before pushing to the project's repo if they haven't already asked for it.
+Run `vitrine --project PATH check` until it passes. Then tell the person the primary audience, the channels in order, what to fix first, and any channel they would expect that you rejected, with the reason. Ask before pushing to the project's repo if they haven't already asked for it.
