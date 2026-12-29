@@ -1,0 +1,34 @@
+# Sends approved posts when they are due. Copy to .github/workflows/ in the surveyed project.
+# Add a repository secret for each channel you use, and delete the lines you don't need.
+name: Vitrine
+on:
+  schedule:
+    - cron: "17 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write # to commit .vitrine/ledger.jsonl
+
+concurrency:
+  group: vitrine
+  cancel-in-progress: false
+
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      # Replace COMMIT with a full Vitrine commit id, so an update can't change what runs here.
+      - run: pip install "vitrine @ git+https://github.com/holonarchic/vitrine@COMMIT"
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          vitrine run --live --unattended
+        env:
+          BLUESKY_APP_PASSWORD: ${{ secrets.BLUESKY_APP_PASSWORD }}
+          MASTODON_ACCESS_TOKEN: ${{ secrets.MASTODON_ACCESS_TOKEN }}
+          DEVTO_API_KEY: ${{ secrets.DEVTO_API_KEY }}
+          VITRINE_GITHUB_TOKEN: ${{ secrets.VITRINE_GITHUB_TOKEN }}
